@@ -1,0 +1,49 @@
+
+def solve(line):
+    for delta in range(1, len(line) + 1):
+        if all(len({line[i] for i in range(j, len(line), delta) if line[i] != '?'}) <= 1 for j in range(delta)):
+            return delta
+
+
+def part1(src):
+    return sum(solve(line) for line in src.splitlines())
+
+def part2(src):
+    return solve("".join(line for line in src.splitlines()))
+    
+
+
+SAMPLE1 = """\
+rgbrgbrgbr
+?rv
+o??v???y
+??bg?v??
+??b?????
+???
+"""
+
+SAMPLE2 = """\
+rro??
+?g
+?g???
+??r?????
+??g?
+??
+yy?v?o
+???v
+b?g??
+?y??v?or
+????r?o
+??
+?????
+?r??v?r
+"""
+
+assert part1(SAMPLE1) == 16
+assert part2(SAMPLE2) == 16
+
+with open('in/04.txt', 'rt') as f:
+    data = f.read().strip()
+
+print(part1(data))
+print(part2(data))
